@@ -15,7 +15,7 @@ const prompt = require("readline-sync");
 
 const nome = prompt.question(`Digite o seu nome: `);
 const email = prompt.question(`Digite o seu email: `);
-const senha = prompt.question(`Digite o sua senha: `, { hideEchoBack: true });
+const senha = prompt.question(`Digite a sua senha: `, { hideEchoBack: true });
 
 function validarCadastro(nome, email, senha) {
   try {
@@ -25,8 +25,8 @@ function validarCadastro(nome, email, senha) {
     if (!email.includes("@")) {
       throw new Error("O email é invalido.");
     }
-    if (senha.length < 6) {
-      throw new Error("A senha deve possuir pelo menos 6 caracteres.");
+    if (senha.length < 8) {
+      throw new Error("A senha deve possuir pelo menos 8 caracteres.");
     }
 
     console.log(`Cadastro realizado com sucesso!`);
